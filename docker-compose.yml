@@ -1,0 +1,45 @@
+
+services:
+  web:
+    image: anamayasaraogi/chai-stall:v1
+    container_name: chai-stall-app
+    ports:
+      - "5000:5000"
+    environment:
+      DB_HOST: db
+      DB_NAME: chaistall
+      DB_USER: chaiuser
+      DB_PASSWORD: chaipass
+      DB_PORT: 5432
+    depends_on:
+      db:
+        condition: service_healthy
+    command: >
+      sh -c "python -c 'from app import initialize_database; initialize_database()'
+      && gunicorn --bind 0.0.0.0:5000 app:app"
+    networks:
+      - chai-network
+
+  db:
+    image: postgres:16-alpine
+    container_name: chai-stall-db
+    environment:
+      POSTGRES_DB: chaistall
+      POSTGRES_USER: chaiuser
+      POSTGRES_PASSWORD: chaipass
+    volumes:
+      - chai-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U chaiuser -d chaistall"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - chai-network
+
+volumes:
+  chai-data:
+
+networks:
+  chai-network:
+    driver: bridge
