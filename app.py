@@ -19,7 +19,8 @@ MENU = [
     {"id": 2, "name": "Ginger Tea", "price": 20},
     {"id": 3, "name": "Filter Coffee", "price": 30},
     {"id": 4, "name": "Samosa", "price": 15},
-    {"id": 5, "name": "Veg Sandwich", "price": 45}
+    {"id": 5, "name": "Veg Sandwich", "price": 45},
+    {"id": 6, "name": "Chocolate Chai", "price": 35}
 ]
 
 def get_connection():
