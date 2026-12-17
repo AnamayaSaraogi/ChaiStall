@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chai Stall</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8f1e7;
+            margin: 0;
+            color: #38251b;
+        }
+        header {
+            background: #603813;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        .container {
+            max-width: 950px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+        .menu, .orders {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #00000015;
+        }
+        input, select, button {
+            padding: 11px;
+            margin: 7px 0;
+            width: 100%;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            background: #9a5b24;
+            color: white;
+            cursor: pointer;
+            border: none;
+        }
+        button:hover {
+            background: #603813;
+        }
+        .order-form {
+            background: white;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 10px;
+        }
+        h2 {
+            color: #603813;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Chai Stall</h1>
+    <p>Your favourite tea and snacks, delivered fresh!</p>
+</header>
+
+<div class="container">
+    <h2>Our Menu</h2>
+
+    <div class="menu">
+        {% for item in menu %}
+        <div class="card">
+            <h3>{{ item.name }}</h3>
+            <p>Price: ₹{{ item.price }}</p>
+        </div>
+        {% endfor %}
+    </div>
+
+    <h2>Place Your Order</h2>
+
+    <form class="order-form" action="/order" method="POST">
+        <input type="text" name="customer"
+               placeholder="Customer Name" maxlength="100" required>
+
+        <select name="item" required>
+            {% for item in menu %}
+            <option value="{{ item.id }}">
+                {{ item.name }} - ₹{{ item.price }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <input type="number" name="quantity"
+               placeholder="Quantity" min="1" max="20" required>
+
+        <button type="submit">Place Order</button>
+    </form>
+
+    <h2>Recent Orders</h2>
+
+    <div class="orders">
+        {% for order in orders %}
+        <div class="card">
+            <h3>Order #{{ order[0] }}</h3>
+            <p>Customer: {{ order[1] }}</p>
+            <p>Item: {{ order[2] }}</p>
+            <p>Quantity: {{ order[3] }}</p>
+            <p>Total: ₹{{ order[4] }}</p>
+        </div>
+        {% else %}
+        <p>No orders placed yet.</p>
+        {% endfor %}
+    </div>
+</div>
+
+</body>
+</html>
